@@ -7,6 +7,8 @@ use App\Models\Schedule;
 use App\Models\Promo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\BookingReceipt;
 
 class BookingController extends Controller
 {
@@ -23,7 +25,7 @@ class BookingController extends Controller
         return view('bookings.create', compact('schedule'));
     }
 
-    // Proses simpan pesanan
+    // Proses simpan pesanan, hitung promo, kirim email, dan redirect ke struk
     public function store(Request $request)
     {
         $request->validate([
@@ -53,14 +55,14 @@ class BookingController extends Controller
             if ($promo) {
                 $discount = $totalPrice * ($promo->discount_percentage / 100);
                 $totalPrice -= $discount;
-                $promoMessage = ' (Diskon ' . $promo->discount_percentage . '% berhasil digunakan!)';
+                $promoMessage = ' (Diskon ' . $promo->discount_percentage . '% digunakan)';
             } else {
                 return back()->withErrors(['promo_code' => 'Kode promo tidak valid atau sudah kadaluarsa.'])->withInput();
             }
         }
 
         // Simpan ke database
-        Booking::create([
+        $booking = Booking::create([
             'user_id' => Auth::id(),
             'schedule_id' => $schedule->id,
             'number_of_seats' => $request->number_of_seats,
@@ -72,6 +74,29 @@ class BookingController extends Controller
         // Kurangi sisa kursi di jadwal
         $schedule->decrement('available_seats', $request->number_of_seats);
 
-        return redirect()->route('bookings.index')->with('success', 'Tiket berhasil dipesan!' . $promoMessage);
+        // --- TRIK PREVIEW EMAIL ---
+        // 1. Render email jadi HTML dan simpan ke folder public
+        $emailContent = (new BookingReceipt($booking))->render();
+        file_put_contents(public_path('email-preview.html'), $emailContent);
+
+        // 2. Tetap panggil Mail (biar masuk ke log)
+        try {
+            Mail::to(Auth::user()->email)->send(new BookingReceipt($booking));
+        } catch (\Exception $e) {
+            // Abaikan error email biar aplikasi tetap lanjut ke struk
+        }
+
+        // REDIRECT KE HALAMAN STRUK / MUTASI
+        return redirect()->route('bookings.show', $booking->id)->with('success', 'Tiket berhasil dipesan! E-Tiket telah dibuat.');
+    }
+
+    // Halaman Mutasi / Struk Digital
+    public function show(Booking $booking)
+    {
+        // Pastikan user cuma bisa lihat tiketnya sendiri
+        if ($booking->user_id !== Auth::id()) {
+            abort(403);
+        }
+        return view('bookings.show', compact('booking'));
     }
 }

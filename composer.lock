@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f21cc797877e5511d1e9ba321262b44c",
+    "content-hash": "a813f03bf1dea15a8a0c7bec9f3893d2",
     "packages": [
         {
             "name": "brick/math",
@@ -8737,6 +8737,83 @@
             ],
             "time": "2025-12-08T11:19:18+00:00",
             "published-time": "2025-12-08T11:19:39+00:00"
+        },
+        {
+            "name": "webteractive/mailulator",
+            "version": "v0.2.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webteractive/mailulator.git",
+                "reference": "1aa61a1551dcd3edb035f84073e6f844dff9dc21"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webteractive/mailulator/zipball/1aa61a1551dcd3edb035f84073e6f844dff9dc21",
+                "reference": "1aa61a1551dcd3edb035f84073e6f844dff9dc21",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/contracts": "^11.0||^12.0||^13.0",
+                "illuminate/database": "^11.0||^12.0||^13.0",
+                "illuminate/http": "^11.0||^12.0||^13.0",
+                "illuminate/mail": "^11.0||^12.0||^13.0",
+                "illuminate/support": "^11.0||^12.0||^13.0",
+                "php": "^8.3",
+                "symfony/mailer": "^6.0||^7.0||^8.0"
+            },
+            "require-dev": {
+                "larastan/larastan": "^2.9||^3.0",
+                "laravel/pint": "^1.14",
+                "mockery/mockery": "^1.6",
+                "orchestra/testbench": "^9.0||^10.0||^11.0",
+                "pestphp/pest": "^3.8||^4.0",
+                "pestphp/pest-plugin-arch": "^3.0||^4.0",
+                "pestphp/pest-plugin-laravel": "^3.0||^4.0",
+                "phpstan/phpstan": "^1.10||^2.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Mailulator": "Webteractive\\Mailulator\\Mailulator"
+                    },
+                    "providers": [
+                        "Webteractive\\Mailulator\\MailulatorServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webteractive\\Mailulator\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Glen Bangkila",
+                    "email": "glen@more.dev",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Self-hosted Laravel-native email testing service. Captures outbound email for inspection — installable into any Laravel app.",
+            "homepage": "https://github.com/webteractive/mailulator",
+            "keywords": [
+                "email",
+                "laravel",
+                "mail",
+                "mailtrap",
+                "staging",
+                "testing"
+            ],
+            "support": {
+                "issues": "https://github.com/webteractive/mailulator/issues",
+                "source": "https://github.com/webteractive/mailulator/tree/v0.2.1"
+            },
+            "time": "2026-07-22T07:59:12+00:00",
+            "published-time": "2026-07-22T07:59:20+00:00"
         }
     ],
     "aliases": [],
